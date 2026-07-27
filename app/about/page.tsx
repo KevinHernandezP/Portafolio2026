@@ -25,7 +25,7 @@ const itemVariants: Variants = {
 
 const AboutPage = () => {
     return (
-        <Box sx={{ 
+        <Box className="pixel-grid scanline" sx={{ 
             minHeight: 'calc(100vh - 64px)', 
             display: 'flex', 
             flexDirection: 'column', 

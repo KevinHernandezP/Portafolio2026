@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0B1120;
+  --foreground: #F8FAFC;
 }
 
 @theme inline {
@@ -12,15 +12,59 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+/* Pixel grid background */
+.pixel-grid {
+  background-image:
+    linear-gradient(rgba(14, 165, 233, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14, 165, 233, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Blinking cursor */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.cursor::after {
+  content: '|';
+  color: #0EA5E9;
+  animation: blink 1s step-end infinite;
+  margin-left: 1px;
+  font-weight: 300;
+}
+
+/* Skills ticker */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.skills-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 24s linear infinite;
+}
+.skills-track:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle scanline */
+@keyframes scanline {
+  0% { top: -2px; }
+  100% { top: 100vh; }
+}
+.scanline::before {
+  content: '';
+  position: fixed;
+  left: 0; right: 0;
+  height: 1px;
+  background: rgba(14, 165, 233, 0.06);
+  animation: scanline 10s linear infinite;
+  pointer-events: none;
+  z-index: 9999;
 }

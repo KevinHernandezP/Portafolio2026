@@ -59,7 +59,7 @@ function ResponsiveAppBar() {
                 <Toolbar disableGutters sx={{ justifyContent: 'space-between', height: '80px' }}>
 
                     {/* Desktop Logo */}
-                    <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 1 }}>
+                    <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 1, border:'5px', borderColor: 'red' }}>
                         <motion.div whileHover={{ rotate: 180 }} transition={{ duration: 0.3 }}>
                             <CodeIcon sx={{ color: 'primary.main', fontSize: 32 }} />
                         </motion.div>

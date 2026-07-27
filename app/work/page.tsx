@@ -30,6 +30,7 @@ export default function WorkPage() {
 
     return (
         <Box
+            className="pixel-grid scanline"
             sx={{
                 minHeight: 'calc(100vh - 64px)',
                 position: 'relative',

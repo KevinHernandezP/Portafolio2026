@@ -52,7 +52,7 @@ const itemVariants: Variants = {
 
 const ExperiencePage = () => {
     return (
-        <Box sx={{
+        <Box className="pixel-grid scanline" sx={{
             minHeight: 'calc(100vh - 64px)',
             py: { xs: 8, md: 12 },
             position: 'relative',

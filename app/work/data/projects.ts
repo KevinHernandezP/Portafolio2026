@@ -83,7 +83,6 @@ const projects: Project[] = [
         liveUrl: 'https://github.com/KevinHernandezP/Crypto-Fund',
         featured: true,
     },
-    ,
      {
         id: 'CVMatcher',
         title: 'CV-Matcher',

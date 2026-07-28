@@ -13,8 +13,7 @@ import MenuItem from '@mui/material/MenuItem';
 import CodeIcon from '@mui/icons-material/Code';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import Link from "next/link";
-
-const pages = ['Home', 'About', 'Experience', 'Work', 'Contact'];
+import { NAV_PAGES, getPageHref } from '@/app/lib/routes';
 
 function ResponsiveAppBar() {
     const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(null);
@@ -59,7 +58,7 @@ function ResponsiveAppBar() {
                 <Toolbar disableGutters sx={{ justifyContent: 'space-between', height: '80px' }}>
 
                     {/* Desktop Logo */}
-                    <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 1, border:'5px', borderColor: 'red' }}>
+                    <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 1 }}>
                         <motion.div whileHover={{ rotate: 180 }} transition={{ duration: 0.3 }}>
                             <CodeIcon sx={{ color: 'primary.main', fontSize: 32 }} />
                         </motion.div>
@@ -116,10 +115,10 @@ function ResponsiveAppBar() {
                                 }
                             }}
                         >
-                            {pages.map((page) => (
+                            {NAV_PAGES.map((page) => (
                                 <MenuItem key={page}
                                     component={Link}
-                                    href={page === 'Home' ? '/' : `/${page.toLowerCase()}`}
+                                    href={getPageHref(page)}
                                     onClick={handleCloseNavMenu}>
                                     <Typography sx={{ textAlign: 'center', color: 'text.primary', fontWeight: 500 }}>
                                         {page}
@@ -159,7 +158,7 @@ function ResponsiveAppBar() {
 
                     {/* Desktop Menu */}
                     <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 1 }}>
-                        {pages.map((page, index) => (
+                        {NAV_PAGES.map((page, index) => (
                             <motion.div
                                 key={page}
                                 initial={{ opacity: 0, y: -20 }}
@@ -168,7 +167,7 @@ function ResponsiveAppBar() {
                             >
                                 <Button
                                     onClick={handleCloseNavMenu}
-                                    href={page === 'Home' ? '/' : `/${page.toLowerCase()}`}
+                                    href={getPageHref(page)}
                                     sx={{
                                         my: 2,
                                         color: 'text.secondary',
@@ -192,7 +191,7 @@ function ResponsiveAppBar() {
                         <motion.div
                             initial={{ opacity: 0, y: -20 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.3, delay: pages.length * 0.1 }}
+                            transition={{ duration: 0.3, delay: NAV_PAGES.length * 0.1 }}
                         >
                             <Button
                                 component="a"

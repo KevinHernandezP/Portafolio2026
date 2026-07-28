@@ -3,14 +3,9 @@ import { Box, Typography, Button, Container, Chip } from '@mui/material';
 import { motion } from 'framer-motion';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import Link from 'next/link';
+import { fadeUp } from '@/app/lib/animations';
 
 const TAGS = ['Full Stack Developer', 'React / Next.js', 'Video Editor'];
-
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 24 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, delay },
-});
 
 export default function HeroSection() {
   return (

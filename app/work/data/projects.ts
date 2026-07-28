@@ -1,4 +1,4 @@
-interface Project {
+export interface Project {
     id: string;
     title: string;
     role: string;
@@ -14,7 +14,7 @@ interface Project {
 const projects: Project[] = [
     {
         id: 'drenvios',
-        title: 'DrEnvio',
+        title: 'Dr Envio',
         role: 'Web & Mobile Developer',
         category: ['Web', 'Mobile', 'Full Stack'],
         image: '/drenvios.png',
@@ -46,6 +46,60 @@ const projects: Project[] = [
         liveUrl: 'https://idukay.com',
         featured: true,
     },
+     {
+        id: 'Zen Tab Video',
+        title: 'Zen Tab Video',
+        role: 'Full Stack Developer',
+        category: ['Web'],
+        image: '/Extation.png',
+        description:
+            'Zen Tab Video is a Chrome and Brave extension that replaces the boring "New Tab" screen with a custom video background, an elegant clock, and a "glassmorphic" settings panel. Fully optimized for zero-lag performance using IndexedDB and Blob URLs.',
+        highlights: [
+            '🕒 Real-time Clock: 24h format with integrated date display.',
+            '🎬 Custom Video Background: Upload your own video (WebM/MP4)',
+            '⚡ Ultra Lightweight: Instant loading with zero delay (Zero Lag)',
+            '🎨 Glassmorphism UI: Modern sidebar with background blur effects',
+            '🛠 Opacity Control: Adjust video transparency for better readability'
+        ],
+        tags: ['JavaScript', 'Html'],
+        liveUrl: 'https://github.com/KevinHernandezP/Zen-wallpaper',
+        featured: true,
+    },
+     {
+        id: 'CryptoFund',
+        title: 'Crypto-Fund',
+        role: 'Full Stack Developer',
+        category: ['Web','Full Stack'],
+        image: '/Extation.png',
+        description:
+            'Crypto-Fund is a full-stack web application designed for tracking cryptocurrency portfolios and executing simulated crypto purchases in real time. It features a responsive dashboard frontend powered by React and Vite, backed by an Express REST API, and integrates with the CoinGecko API for real-time market prices.',
+        highlights: [
+            '📊 Live Price Monitoring: Integrates with CoinGecko to display up-to-date market rates for BTC, ETH, and SOL, complete with manual and auto-refresh indicators.',
+            '💼 Portfolio Summary: Displays remaining USD cash, current value of individual crypto holdings, and total overall portfolio worth.',
+            '🛒 Instant Simulated Buy: Buy fractional or full cryptocurrency tokens using available USD funds with automatic validation against your cash balance.',
+            '🐳 Fully Containerized: Uses Docker and Docker Compose for zero-configuration, environment-agnostic local deployment.',
+        ],
+        tags: ['JavaScript', 'Html','nextjs','docker','nodejs','express'],
+        liveUrl: 'https://github.com/KevinHernandezP/Crypto-Fund',
+        featured: true,
+    },
+    ,
+     {
+        id: 'CVMatcher',
+        title: 'CV-Matcher',
+        role: 'Full Stack Developer',
+        category: ['Web','Full Stack'],
+        image: '/Cvmatcher.png',
+        description:
+            'A full-stack application that compares a PDF resume against a job description and returns a compatibility score and missing skills.',
+        highlights: [
+            '📊 Optimize your job application with AI-powered resume analysis',
+            '💼 Analysis the job position with your cv and check if you fit perfect',
+        ],
+        tags: ['JavaScript', 'Html','nextjs','docker','python','numpy','fastApi'],
+        liveUrl: 'https://github.com/KevinHernandezP/CvMatcher.IA',
+        featured: true,
+    }
 ];
 
 export default projects;

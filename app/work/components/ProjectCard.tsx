@@ -2,11 +2,11 @@
 
 import { Box, Typography, Chip } from '@mui/material';
 import { motion, AnimatePresence } from 'framer-motion';
-import Image from 'next/image';
 import LaunchIcon from '@mui/icons-material/Launch';
 import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
 import { useState } from 'react';
 import type { Project } from '../data/projects';
+import ProjectImageSlider from '@/app/components/ui/ProjectImageSlider';
 
 interface ProjectCardProps {
   project: Project;
@@ -41,27 +41,23 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
         },
       }}
     >
-      {/* Image */}
+      {/* Image Container with Slider */}
       <Box sx={{ position: 'relative', width: '100%', height: 160, overflow: 'hidden', backgroundColor: '#0F172A' }}>
-        <Image
-          src={project.image}
-          alt={project.title}
-          fill
+        <ProjectImageSlider
+          images={project.image}
+          title={project.title}
+          height={160}
           sizes="(max-width: 600px) 100vw, (max-width: 1200px) 50vw, 25vw"
-          style={{
-            objectFit: 'cover',
-            objectPosition: 'top center',
-            transition: 'transform 0.5s ease',
-            transform: hovered ? 'scale(1.06)' : 'scale(1)',
-          }}
         />
         {/* Bottom fade */}
         <Box sx={{
           position: 'absolute', inset: 0,
           background: 'linear-gradient(to top, rgba(17,24,39,0.95) 0%, transparent 60%)',
+          pointerEvents: 'none',
+          zIndex: 2,
         }} />
         {/* Role badge */}
-        <Box sx={{ position: 'absolute', top: 10, right: 10, zIndex: 2 }}>
+        <Box sx={{ position: 'absolute', top: 10, right: 10, zIndex: 3 }}>
           <Chip
             label={project.role}
             size="small"
@@ -83,8 +79,9 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
             sx={{
-              position: 'absolute', top: 10, left: 10, zIndex: 2,
+              position: 'absolute', top: 10, left: 10, zIndex: 3,
               display: 'flex', alignItems: 'center', gap: 0.5,
               color: '#F8FAFC', opacity: 0.7,
               transition: 'opacity 0.2s',
@@ -141,7 +138,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
         </Box>
       </Box>
 
-      {/* Hover overlay — highlights */}
+      {/* Hover overlay — highlights (scoped to content section so top image stays visible) */}
       <AnimatePresence>
         {hovered && (
           <Box
@@ -152,13 +149,16 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
             transition={{ duration: 0.2 }}
             sx={{
               position: 'absolute',
-              inset: 0,
+              top: 160,
+              bottom: 0,
+              left: 0,
+              right: 0,
               backgroundColor: 'rgba(8,12,20,0.96)',
               backdropFilter: 'blur(4px)',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'center',
-              p: 2.5,
+              p: 2,
               zIndex: 10,
             }}
           >
@@ -169,12 +169,12 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
                 fontSize: '0.65rem',
                 letterSpacing: 2,
                 textTransform: 'uppercase',
-                mb: 1.5,
+                mb: 1,
               }}
             >
               // Key Highlights
             </Typography>
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.75 }}>
               {project.highlights.map((item, i) => (
                 <Box
                   key={i}
@@ -187,7 +187,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
                   <CheckCircleOutlinedIcon sx={{ color: '#0EA5E9', fontSize: 13, mt: '3px', flexShrink: 0 }} />
                   <Typography
                     variant="body2"
-                    sx={{ color: '#CBD5E1', fontSize: '0.72rem', lineHeight: 1.5 }}
+                    sx={{ color: '#CBD5E1', fontSize: '0.7rem', lineHeight: 1.4 }}
                   >
                     {item}
                   </Typography>
@@ -200,8 +200,9 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
                 sx={{
-                  mt: 2,
+                  mt: 1.5,
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: 0.5,

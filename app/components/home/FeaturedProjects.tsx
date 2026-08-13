@@ -3,9 +3,9 @@ import { Box, Typography, Container, Button, Chip } from '@mui/material';
 import { motion } from 'framer-motion';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
-import Image from 'next/image';
 import Link from 'next/link';
 import projects from '@/app/work/data/projects';
+import ProjectImageSlider from '@/app/components/ui/ProjectImageSlider';
 
 const featured = projects.filter((p) => p.featured).slice(0, 2);
 
@@ -115,11 +115,11 @@ export default function FeaturedProjects() {
                     border: '1px solid rgba(255,255,255,0.06)',
                   }}
                 >
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    style={{ objectFit: 'cover', filter: 'brightness(0.8)' }}
+                  <ProjectImageSlider
+                    images={project.image}
+                    title={project.title}
+                    height={{ xs: 200, md: 260 }}
+                    sizes="(max-width: 900px) 100vw, 44vw"
                   />
                 </Box>
 

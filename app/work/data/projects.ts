@@ -3,7 +3,7 @@ export interface Project {
     title: string;
     role: string;
     category: string[];
-    image: string;
+    image: string | string[];
     description: string;
     highlights: string[];
     tags: string[];
@@ -17,7 +17,7 @@ const projects: Project[] = [
         title: 'Dr Envio',
         role: 'Web & Mobile Developer',
         category: ['Web', 'Mobile', 'Full Stack'],
-        image: '/drenvios.png',
+        image: ['/drenvios.png', '/drenvios1.png'],
         description:
             'Logistics and shipping platform with extensive experience in the sector. It allows you to generate national and international shipping labels at the best prices, connecting more than 10 courier services in one place.',
         highlights: [
@@ -46,7 +46,7 @@ const projects: Project[] = [
         liveUrl: 'https://idukay.com',
         featured: true,
     },
-     {
+    {
         id: 'Zen Tab Video',
         title: 'Zen Tab Video',
         role: 'Full Stack Developer',
@@ -65,11 +65,11 @@ const projects: Project[] = [
         liveUrl: 'https://github.com/KevinHernandezP/Zen-wallpaper',
         featured: true,
     },
-     {
+    {
         id: 'CryptoFund',
         title: 'Crypto-Fund',
         role: 'Full Stack Developer',
-        category: ['Web','Full Stack'],
+        category: ['Web', 'Full Stack'],
         image: '/Extation.png',
         description:
             'Crypto-Fund is a full-stack web application designed for tracking cryptocurrency portfolios and executing simulated crypto purchases in real time. It features a responsive dashboard frontend powered by React and Vite, backed by an Express REST API, and integrates with the CoinGecko API for real-time market prices.',
@@ -79,15 +79,15 @@ const projects: Project[] = [
             '🛒 Instant Simulated Buy: Buy fractional or full cryptocurrency tokens using available USD funds with automatic validation against your cash balance.',
             '🐳 Fully Containerized: Uses Docker and Docker Compose for zero-configuration, environment-agnostic local deployment.',
         ],
-        tags: ['JavaScript', 'Html','nextjs','docker','nodejs','express'],
+        tags: ['JavaScript', 'Html', 'nextjs', 'docker', 'nodejs', 'express'],
         liveUrl: 'https://github.com/KevinHernandezP/Crypto-Fund',
         featured: true,
     },
-     {
+    {
         id: 'CVMatcher',
         title: 'CV-Matcher',
         role: 'Full Stack Developer',
-        category: ['Web','Full Stack'],
+        category: ['Web', 'Full Stack'],
         image: '/Cvmatcher.png',
         description:
             'A full-stack application that compares a PDF resume against a job description and returns a compatibility score and missing skills.',
@@ -95,8 +95,29 @@ const projects: Project[] = [
             '📊 Optimize your job application with AI-powered resume analysis',
             '💼 Analysis the job position with your cv and check if you fit perfect',
         ],
-        tags: ['JavaScript', 'Html','nextjs','docker','python','numpy','fastApi'],
+        tags: ['JavaScript', 'Html', 'nextjs', 'docker', 'python', 'numpy', 'fastApi'],
         liveUrl: 'https://github.com/KevinHernandezP/CvMatcher.IA',
+        featured: true,
+    },
+    {
+        id: 'finflow-ia',
+        title: 'FINFLOW IA',
+        role: 'Mobile Developer',
+        category: ['Mobile'],
+        image: ['/FINFLOW.png', '/FINFLOW1.png'],
+        description:
+            'AI Expense Optimizer is a modern mobile personal-finance application built with **React Native and Expo** that helps users track their expenses, automatically categorize transactions with AI, visualize their spending habits, and discover personalized opportunities to save money.',
+        highlights: [
+            '📊 A modern mobile-first experience',
+            '💾 Local-first expense storage',
+            '🤖 AI-powered expense categorization',
+            '💼 Smart saving recommendations',
+            '💡 Personalized saving opportunities',
+            '📅 Automated weekly financial insights',
+            '📊 Visualize your spending habits'
+        ],
+        tags: ['JavaScript', 'React native', 'zustand', 'android', 'ios', 'node.js', 'express.js'],
+        liveUrl: 'https://github.com/KevinHernandezP/FINFLOW-AI',
         featured: true,
     }
 ];

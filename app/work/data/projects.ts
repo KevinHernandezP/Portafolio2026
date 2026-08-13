@@ -108,10 +108,7 @@ const projects: Project[] = [
         description:
             'AI Expense Optimizer is a modern mobile personal-finance application built with **React Native and Expo** that helps users track their expenses, automatically categorize transactions with AI, visualize their spending habits, and discover personalized opportunities to save money.',
         highlights: [
-            '📊 A modern mobile-first experience',
-            '💾 Local-first expense storage',
             '🤖 AI-powered expense categorization',
-            '💼 Smart saving recommendations',
             '💡 Personalized saving opportunities',
             '📅 Automated weekly financial insights',
             '📊 Visualize your spending habits'
@@ -119,6 +116,21 @@ const projects: Project[] = [
         tags: ['JavaScript', 'React native', 'zustand', 'android', 'ios', 'node.js', 'express.js'],
         liveUrl: 'https://github.com/KevinHernandezP/FINFLOW-AI',
         featured: true,
+    },
+    {
+        id: 'Glob',
+        title: 'Glob',
+        role: 'Mobile Developer',
+        category: ['Mobile', 'Mobile Game'],
+        image: ['/glob1.png', '/glob2.png', '/glob3.png'],
+        description:
+            'Glob is a mobile game created by me, in which you have to guide a white ball through a maze of obstacles, is only for android ',
+        highlights: [
+            'Mobile game for android',
+        ],
+        tags: ['Unity', 'C#', 'android'],
+        liveUrl: 'https://github.com/KevinHernandezP/Glob.Game',
+        featured: false,
     }
 ];
 
